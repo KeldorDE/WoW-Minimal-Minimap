@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: MinimalMinimap
 ## Notes: Hides the zone bar and clock and moves tracking, calendar and mail to the map edge.
-## Version: 1.2.0
+## Version: 1.2.1
 ## SavedVariables: MinimalMinimapDB
 ## Category: Map
 
