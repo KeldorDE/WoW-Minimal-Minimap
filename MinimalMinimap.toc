@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: MinimalMinimap
-## Notes: Blendet Gebietsleiste und Uhr aus, setzt Verfolgung, Kalender und Post an den Kartenrand.
+## Notes: Hides the zone bar and clock and moves tracking, calendar and mail to the map edge.
 ## Version: 1.2.0
 ## SavedVariables: MinimalMinimapDB
 ## Category: Map

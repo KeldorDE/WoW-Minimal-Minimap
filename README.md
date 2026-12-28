@@ -1,16 +1,16 @@
 # MinimalMinimap
 
-Addon für WoW Forever: blendet an der Standard-Minimap die Gebietsleiste und die Uhr aus und rückt die Karte nach oben, damit sie direkt unter einem Panel wie Titan Panel sitzt. Verfolgung, Kalender, Post und Tageszeit bleiben am Kartenrand erreichbar.
+Addon for WoW Forever: hides the zone bar and the clock on the default minimap and moves the map up so that it sits directly below a panel such as Titan Panel. Tracking, calendar, mail and the day/night dial stay available at the map edge.
 
 ## Installation
 
-Das Zip aus dem [neuesten Release](https://github.com/KeldorDE/WoW-Minimal-Minimap/releases/latest) nach `Interface/AddOns` entpacken und WoW neu starten.
+Extract the zip from the [latest release](https://github.com/KeldorDE/WoW-Minimal-Minimap/releases/latest) into `Interface/AddOns` and restart WoW.
 
-## Höhe anpassen
+## Adjusting the height
 
-- `/mmm` zeigt den aktuellen Wert.
-- `/mmm 25` schiebt die Karte höher, `/mmm 15` tiefer (Standard: 20, erlaubt: -100 bis 100).
+- `/mmm` shows the current value.
+- `/mmm 25` moves the map higher, `/mmm 15` lower (default: 20, allowed: -100 to 100).
 
 ## Releases
 
-Jeder Push auf `main` erstellt automatisch ein Release mit fertigem Zip und erhöht dabei die letzte Stelle der Version (1.2.0 → 1.2.1). Für einen größeren Sprung die Version in `MinimalMinimap.toc` selbst eintragen, zum Beispiel `1.3.0`; sie wird dann unverändert übernommen.
+Every push to `main` automatically creates a release with an installable zip and raises the patch version (1.2.0 → 1.2.1). For a bigger step, set the version in `MinimalMinimap.toc` yourself, for example `1.3.0`; it is then used as is.
