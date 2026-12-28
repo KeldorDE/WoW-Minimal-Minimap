@@ -2,7 +2,7 @@
 ## Title: MinimalMinimap
 ## Notes: Hides the zone bar and clock and moves tracking, calendar and mail to the map edge.
 ## IconTexture: Interface\AddOns\MinimalMinimap\MinimalMinimap.tga
-## Version: 1.2.1
+## Version: 1.2.2
 ## SavedVariables: MinimalMinimapDB
 ## Category: Map
 
