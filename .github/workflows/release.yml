@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      ADDON: MinimalMinimap
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # Ist die Version aus der .toc noch nicht veroeffentlicht, wird sie genommen.
+      # Sonst steigt die letzte Stelle bis zur naechsten freien Version.
+      - name: Version bestimmen
+        run: |
+          version=$(sed -nE 's/^## Version: ([0-9]+\.[0-9]+\.[0-9]+)\r?$/\1/p' "$ADDON.toc")
+          if [ -z "$version" ]; then
+            echo "::error::Keine Version der Form 1.2.3 in $ADDON.toc gefunden"
+            exit 1
+          fi
+          while git rev-parse -q --verify "refs/tags/v$version" >/dev/null; do
+            version="${version%.*}.$(( ${version##*.} + 1 ))"
+          done
+          sed -i -E "s/^(## Version: )[0-9.]+/\1$version/" "$ADDON.toc"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Zip bauen
+        run: |
+          mkdir -p "build/$ADDON"
+          cp "$ADDON.toc" ./*.lua "build/$ADDON/"
+          (cd build && zip -r "$ADDON-$VERSION.zip" "$ADDON")
+
+      # Pushes mit dem GITHUB_TOKEN loesen keinen weiteren Lauf aus.
+      - name: Version committen und taggen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- "$ADDON.toc"; then
+            git commit -m "Version $VERSION" -- "$ADDON.toc"
+          fi
+          git tag "v$VERSION"
+          git push --atomic origin HEAD:main "v$VERSION"
+
+      - name: Release erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION" "build/$ADDON-$VERSION.zip" --title "$ADDON $VERSION" --generate-notes

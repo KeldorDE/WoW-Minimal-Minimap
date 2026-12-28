@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: MinimalMinimap
+## Notes: Blendet Gebietsleiste und Uhr aus, setzt Verfolgung, Kalender und Post an den Kartenrand.
+## Version: 1.2.0
+## SavedVariables: MinimalMinimapDB
+## Category: Map
+
+MinimalMinimap.lua
