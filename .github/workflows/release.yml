@@ -39,7 +39,7 @@ jobs:
       - name: Build zip
         run: |
           mkdir -p "build/$ADDON"
-          cp "$ADDON.toc" ./*.lua "build/$ADDON/"
+          cp "$ADDON.toc" ./*.lua ./*.tga "build/$ADDON/"
           (cd build && zip -r "$ADDON-$VERSION.zip" "$ADDON")
 
       # Pushes made with the GITHUB_TOKEN do not trigger another run.
